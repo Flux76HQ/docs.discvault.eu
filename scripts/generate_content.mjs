@@ -39,6 +39,8 @@ const oidcCoreSourceCommit = '409da7b2dc25bbf621cd0a6682136d565cdf5070';
 const oidcGuidanceSourceCommit = '41bfca3bfa39f0b43924190d384e2d96be756020';
 const iosVerified = '2026-07-22';
 const iosDocsVersion = '0.1.9';
+const androidVerified = '2026-12-08';
+const androidDocsVersion = '0.2.5';
 const applianceVerified = '2026-11-11';
 const applianceDocsVersion = '0.2.0';
 const currentCoreSourceCommit = '441f96593219c66d45aac99ce5ef9f81f011d449';
@@ -191,6 +193,12 @@ const homeAssistantSourceFiles = [
   {
     label: 'Add the repository to Home Assistant',
     url: 'https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FhelmerzNL%2Fhome-assistant-addons',
+  },
+];
+const androidDistributionSourceFiles = [
+  {
+    label: 'Get DiscVault on Google Play',
+    url: 'https://play.google.com/store/apps/details?id=nl.flux76.discvault.app',
   },
 ];
 const iosDistributionSourceFiles = [
@@ -1890,17 +1898,21 @@ const pages = [
     path: 'android/index',
     category: 'android',
     topic: 31,
-    channel: ['beta'],
+    channel: ['stable'],
     products: ['android'],
     platforms: ['android'],
     version: 'Android 8 / API 26+',
     source: ['Flux76HQ/DiscVault-AndroidApp', S],
-    pre: ['Android 8.0+', 'verified APK or test distribution', 'camera permission'],
+    sourceFiles: androidDistributionSourceFiles,
+    verified: androidVerified,
+    docsVersion: androidDocsVersion,
+    playStoreBadge: true,
+    pre: ['Android 8.0+', 'Google Play', 'camera permission'],
     command:
       'Launch → Onboarding\nLibrary → Add → Scan barcode or Manual entry\nSettings → Server connection',
-    intro: 'Set up the Android offline-first foundation from a verified test distribution.',
+    intro: 'Install the native offline-first Android app from Google Play.',
     scope:
-      'Beta foundation/MVP in source. Store availability is not assumed. Local Room storage, library, add flow, and settings must be verified in the installed build.',
+      'DiscVault is publicly available for Android phones and tablets through Google Play. The local Room library, add flow, and settings are available without a DiscVault server.',
     expected: 'Onboarding completes and a test title survives app restart and an offline launch.',
     rollback:
       'Do not uninstall while the app contains the only copy of a local library. Preserve/export data when the build offers that action.',
@@ -1917,9 +1929,9 @@ const pages = [
     source: ['Flux76HQ/DiscVault-AndroidApp', S],
     pre: ['test library', 'network optional'],
     command:
-      'Verified in source: local library, search/filter/sort, manual add, settings\nVerify in installed build: CameraX / ML Kit barcode scan, lists, WorkManager sync\nNot a release claim: store publication or full iOS/PWA parity',
+      'Verified in source: local library, search/filter/sort, manual add, settings\nVerify in installed build: CameraX / ML Kit barcode scan, lists, WorkManager sync\nNot a release claim: full iOS/PWA parity',
     intro:
-      'Use available Android functions while treating incomplete parity and distribution as explicit status, not released behavior.',
+      'Use available Android functions while treating incomplete parity as explicit status, not released behavior.',
     scope:
       'Beta. Local-library functions are the supported test path; optional server sync and remaining parity must be validated per build. Roadmap features are unavailable until implemented and released.',
     expected:
@@ -2316,7 +2328,7 @@ ${spec.safety
 
   return `## ${labels[0]}
 
-${withProse(page, 'intro', locale, goal)}${page.appStoreBadge ? '\n\n<AppStoreBadge />' : ''}
+${withProse(page, 'intro', locale, goal)}${page.appStoreBadge ? '\n\n<AppStoreBadge />' : ''}${page.playStoreBadge ? '\n\n<PlayStoreBadge />' : ''}
 
 ## ${labels[1]}
 
@@ -2389,8 +2401,11 @@ function pageDocument(page, locale) {
   const appStoreImport = page.appStoreBadge
     ? `\nimport AppStoreBadge from '${componentPrefix}components/AppStoreBadge.astro';`
     : '';
+  const playStoreImport = page.playStoreBadge
+    ? `\nimport PlayStoreBadge from '${componentPrefix}components/PlayStoreBadge.astro';`
+    : '';
   return `${frontmatter(page, locale)}
-import PageMeta from '${componentPrefix}components/PageMeta.astro';${appStoreImport}
+import PageMeta from '${componentPrefix}components/PageMeta.astro';${appStoreImport}${playStoreImport}
 
 <PageMeta channels="${page.channel.join(',')}" platform="${platformFor(page, locale)}" version="${versionFor(page)}" source="${page.source.join(' · ')}" verified="${verifiedFor(page)}" />
 
@@ -2425,10 +2440,10 @@ head:
 ---
 
 import RouteGrid from '${componentPrefix}components/RouteGrid.astro';
-import AppStoreBadge from '${componentPrefix}components/AppStoreBadge.astro';
+import StoreBadges from '${componentPrefix}components/StoreBadges.astro';
 
 <RouteGrid />
-<AppStoreBadge />
+<StoreBadges />
 `;
 }
 

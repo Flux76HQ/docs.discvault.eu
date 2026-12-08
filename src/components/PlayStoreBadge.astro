@@ -1,0 +1,33 @@
+---
+const playStoreUrl = 'https://play.google.com/store/apps/details?id=nl.flux76.discvault.app';
+---
+
+<div class="play-store-badge">
+  <a href={playStoreUrl} aria-label="Get DiscVault on Google Play">
+    <img src="/brand/get-it-on-google-play.png" width="646" height="250" alt="" loading="lazy" />
+  </a>
+</div>
+
+<style>
+  /* The official badge artwork carries transparent padding; offset it so the visible
+     badge lines up with the App Store badge. */
+  .play-store-badge {
+    margin-block: 0.5rem;
+  }
+
+  .play-store-badge a,
+  .play-store-badge img {
+    display: block;
+    max-width: 100%;
+    width: 15.5rem;
+  }
+
+  .play-store-badge a {
+    border-radius: 0.55rem;
+    width: fit-content;
+  }
+
+  .play-store-badge img {
+    height: auto;
+  }
+</style>

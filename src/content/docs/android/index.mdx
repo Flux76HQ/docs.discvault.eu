@@ -1,36 +1,39 @@
 ---
 title: 'Android: Setup'
-description: 'Set up the Android offline-first foundation from a verified test distribution.'
+description: 'Install the native offline-first Android app from Google Play.'
 pageId: 'android-index'
 products: ['android']
 platforms: ['android']
-channels: ['beta']
+channels: ['stable']
 minVersion: 'Android 8 / API 26+'
 sourceRepos: ['Flux76HQ/DiscVault-AndroidApp', 'helmerzNL/DiscVault']
-lastVerified: '2026-07-14'
+lastVerified: '2026-12-08'
 ---
 
 import PageMeta from '../../../components/PageMeta.astro';
+import PlayStoreBadge from '../../../components/PlayStoreBadge.astro';
 
-<PageMeta channels="beta" platform="Android" version="Android 8 / API 26+" source="Flux76HQ/DiscVault-AndroidApp · helmerzNL/DiscVault" verified="2026-07-14" />
+<PageMeta channels="stable" platform="Android" version="Android 8 / API 26+" source="Flux76HQ/DiscVault-AndroidApp · helmerzNL/DiscVault" verified="2026-12-08" />
 
 ## Goal and result
 
-Set up the Android offline-first foundation from a verified test distribution.
+Install the native offline-first Android app from Google Play.
+
+<PlayStoreBadge />
 
 ## Applies to
 
-Beta foundation/MVP in source. Store availability is not assumed. Local Room storage, library, add flow, and settings must be verified in the installed build.
+DiscVault is publicly available for Android phones and tablets through Google Play. The local Room library, add flow, and settings are available without a DiscVault server.
 
-### Beta channel
+### Stable channel
 
-- closed beta: request access on Discord; approved testers install through Google Play
-- Room · offline-first foundation
+- public Google Play release for Android phones and tablets
+- Room · offline-first
 
 ## Prerequisites
 
 - Android `8.0+` / API `26+`
-- build from a verified distribution source
+- public Google Play release for Android phones and tablets
 - camera permission
 
 ## Procedure
@@ -54,7 +57,7 @@ Onboarding completes and a test title survives app restart and an offline launch
 :::caution
 Do not uninstall while the app contains the only copy of a local library. Preserve/export data when the build offers that action.
 
-- local offline-first library · closed beta: request access on Discord; approved testers install through Google Play
+- local offline-first library · public Google Play release for Android phones and tablets
 :::
 
 ## Next step
@@ -65,5 +68,6 @@ Do not uninstall while the app contains the only copy of a local library. Preser
 
 - [`Flux76HQ/DiscVault-AndroidApp@a13ef4bdbb23`](https://github.com/Flux76HQ/DiscVault-AndroidApp/commit/a13ef4bdbb23b6a7e52e01cdf532fa222c1b67de)
 - [`helmerzNL/DiscVault@6d27c689ac21`](https://github.com/helmerzNL/DiscVault/commit/6d27c689ac2166651d2c7c74833c1ee225b37ec3)
-- Verified: `2026-07-14`
-- DiscVault Docs: `0.1.0`
+- [Get DiscVault on Google Play](https://play.google.com/store/apps/details?id=nl.flux76.discvault.app)
+- Verified: `2026-12-08`
+- DiscVault Docs: `0.2.5`
