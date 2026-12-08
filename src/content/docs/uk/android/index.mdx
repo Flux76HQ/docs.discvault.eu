@@ -4,33 +4,36 @@ description: 'Спеціальні інструкції для завдання:
 pageId: 'android-index'
 products: ['android']
 platforms: ['android']
-channels: ['beta']
+channels: ['stable']
 minVersion: 'Android 8 / API 26+'
 sourceRepos: ['Flux76HQ/DiscVault-AndroidApp', 'helmerzNL/DiscVault']
-lastVerified: '2026-07-14'
+lastVerified: '2026-12-08'
 ---
 
 import PageMeta from '../../../../components/PageMeta.astro';
+import PlayStoreBadge from '../../../../components/PlayStoreBadge.astro';
 
-<PageMeta channels="beta" platform="Android" version="Android 8 / API 26+" source="Flux76HQ/DiscVault-AndroidApp · helmerzNL/DiscVault" verified="2026-07-14" />
+<PageMeta channels="stable" platform="Android" version="Android 8 / API 26+" source="Flux76HQ/DiscVault-AndroidApp · helmerzNL/DiscVault" verified="2026-12-08" />
 
 ## Мета й результат
 
 Виконайте спеціальну процедуру сторінки для **Android: Налаштування**. У цій процедурі використовуються Room · Android API `26+` · CameraX · DiscVault.
 
+<PlayStoreBadge />
+
 ## Застосовується до
 
-Ця сторінка стосується лише **Android: Налаштування** (Android). Межі каналу й даних: закрита бета: попросіть доступ у Discord; схвалені тестувальники встановлюють через Google Play; Room. Контрольні точки цієї сторінки: Room · Android API `26+` · CameraX · DiscVault.
+Ця сторінка стосується лише **Android: Налаштування** (Android). Межі каналу й даних: публічна версія в Google Play для телефонів і планшетів Android; Room. Контрольні точки цієї сторінки: Room · Android API `26+` · CameraX · DiscVault.
 
-### Бета-канал
+### Стабільний канал
 
-- закрита бета: попросіть доступ у Discord; схвалені тестувальники встановлюють через Google Play
+- публічна версія в Google Play для телефонів і планшетів Android
 - Room
 
 ## Передумови
 
 - Android `8.0+` API `26+`
-- збірка з перевіреного джерела
+- публічна версія в Google Play для телефонів і планшетів Android
 - дозвіл камери
 
 ## Процедура
@@ -52,9 +55,9 @@ import PageMeta from '../../../../components/PageMeta.astro';
 ## Безпека й відкочування
 
 :::caution
-Безпечна межа відновлення для **Android: Налаштування** вимагає цих дій до будь-якого запуску чи продовження: локальна бібліотека з пріоритетом офлайн · закрита бета: попросіть доступ у Discord; схвалені тестувальники встановлюють через Google Play. Контрольні точки цієї сторінки: Room · Android API `26+` · CameraX · DiscVault.
+Безпечна межа відновлення для **Android: Налаштування** вимагає цих дій до будь-якого запуску чи продовження: локальна бібліотека з пріоритетом офлайн · публічна версія в Google Play для телефонів і планшетів Android. Контрольні точки цієї сторінки: Room · Android API `26+` · CameraX · DiscVault.
 
-- локальна бібліотека з пріоритетом офлайн · закрита бета: попросіть доступ у Discord; схвалені тестувальники встановлюють через Google Play
+- локальна бібліотека з пріоритетом офлайн · публічна версія в Google Play для телефонів і планшетів Android
 :::
 
 ## Наступний крок
@@ -65,5 +68,6 @@ import PageMeta from '../../../../components/PageMeta.astro';
 
 - [`Flux76HQ/DiscVault-AndroidApp@a13ef4bdbb23`](https://github.com/Flux76HQ/DiscVault-AndroidApp/commit/a13ef4bdbb23b6a7e52e01cdf532fa222c1b67de)
 - [`helmerzNL/DiscVault@6d27c689ac21`](https://github.com/helmerzNL/DiscVault/commit/6d27c689ac2166651d2c7c74833c1ee225b37ec3)
-- Джерело й стан: `2026-07-14`
-- DiscVault Docs: `0.1.0`
+- [Get DiscVault on Google Play](https://play.google.com/store/apps/details?id=nl.flux76.discvault.app)
+- Джерело й стан: `2026-12-08`
+- DiscVault Docs: `0.2.5`

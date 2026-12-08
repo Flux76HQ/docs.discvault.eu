@@ -1,0 +1,18 @@
+---
+import AppStoreBadge from './AppStoreBadge.astro';
+import PlayStoreBadge from './PlayStoreBadge.astro';
+---
+
+<div class="store-badges">
+  <AppStoreBadge />
+  <PlayStoreBadge />
+</div>
+
+<style>
+  .store-badges {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+  }
+</style>
